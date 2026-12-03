@@ -390,12 +390,17 @@ void laporan() {
     cout << "Jumlah data pengukuran : " << daftarUkur.size() << "\n";
     if (daftarUkur.empty()) {
         cout << "Rata-rata berat badan  : -\n";
+        cout << "Rata-rata tinggi badan : -\n";
         return;
     }
-    double total = 0;
-    for (const auto& u : daftarUkur) total += u.berat;
+    double totalBerat = 0, totalTinggi = 0;
+    for (const auto& u : daftarUkur) {
+        totalBerat += u.berat;
+        totalTinggi += u.tinggi;
+    }
     cout << fixed << setprecision(1);
-    cout << "Rata-rata berat badan  : " << total / daftarUkur.size() << " kg\n";
+    cout << "Rata-rata berat badan  : " << totalBerat / daftarUkur.size() << " kg\n";
+    cout << "Rata-rata tinggi badan : " << totalTinggi / daftarUkur.size() << " cm\n";
 }
 
 void hapusBayi() {
