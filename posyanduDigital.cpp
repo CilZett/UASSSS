@@ -78,6 +78,18 @@ int cariIndexNik(const string& nik) {
     return -1;
 }
 
+void catatTimbang(const Ukur& u) {
+    // Timbang ulang di hari yang sama memperbarui data lama.
+    for (Ukur& lama : daftarUkur) {
+        if (lama.nik == u.nik && lama.tanggal == u.tanggal) {
+            lama.berat = u.berat;
+            lama.tinggi = u.tinggi;
+            return;
+        }
+    }
+    daftarUkur.push_back(u);
+}
+
 // ---------- INPUT DENGAN VALIDASI ----------
 string bacaBaris(const string& label) {
     cout << label << ": ";
